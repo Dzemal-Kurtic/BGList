@@ -14,6 +14,10 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+}
+
+if (app.Configuration.GetValue<bool>("UseDeveloperExceptionPage"))
+{
     app.UseDeveloperExceptionPage();
 }
 else
@@ -24,6 +28,9 @@ else
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+app.MapGet("/error/test", () => { throw new Exception("test"); });
+
+app.MapGet("/error", () => Results.Problem());
 
 app.MapControllers();
 
